@@ -1,0 +1,998 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Arial; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;title&gt;PaperMatch | Find Your Reading Buddy&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Importing a nice font from Google Fonts --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&amp;family=Montserrat:wght@300;500;600&amp;display=swap" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* --- CSS STYLES --- */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>--bg-color: #f9f7f2; /* Creamy paper color */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>--primary-color: #2c3e50; /* Dark blue-grey */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>--accent-color: #c0a062; /* Gold/Bronze */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>--text-color: #4a4a4a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>--success-green: #27ae60;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>* {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-family: 'Montserrat', sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--bg-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--text-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>line-height: 1.6;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>h1, h2, h3 {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-family: 'Lora', serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Navigation */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>nav {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1.5rem 5%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-shadow: 0 2px 10px rgba(0,0,0,0.05);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.logo {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-weight: 700;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>letter-spacing: -0.5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.logo span { color: var(--accent-color); }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.nav-links {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.nav-links button {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.5rem 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: 1px solid var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-weight: 500;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transition: all 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.nav-links button:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.user-info {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Hero Section */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.hero {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 4rem 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-width: 800px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin: 0 auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.hero h1 { font-size: 3rem; margin-bottom: 1rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.hero p { font-size: 1.2rem; color: #666; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Main Container */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-width: 1000px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin: 0 auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Form Section */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-form-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 2.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-shadow: 0 4px 20px rgba(0,0,0,0.06);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-top: 5px solid var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.form-group { margin-bottom: 1.5rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>label {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-weight: 600;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="text"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="email"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="password"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>select,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>textarea {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: 1px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-family: inherit;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #fafafa;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="text"]:focus,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="email"]:focus,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>input[type="password"]:focus,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>select:focus,<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>textarea:focus {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>outline: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-color: var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>button.match-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 1.1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-weight: 600;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transition: background 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>button.match-btn:hover { background-color: #1a252f; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Book Input Styles */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.book-input-group {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.book-input-group input {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>flex: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.remove-book-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #e74c3c;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Results Section (Hidden by default) */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>#results-area { display: none; margin-top: 3rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-grid {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-card {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-shadow: 0 4px 15px rgba(0,0,0,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transition: transform 0.2s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-card:hover { transform: translateY(-5px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-header {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-body { padding: 1.5rem; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.shared-book {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-top: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #f0f4f8;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-left: 3px solid var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-style: italic;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 0.95rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-score {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: inline-block;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--success-green);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.2rem 0.6rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 0.8rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.match-details { display: flex; gap: 1rem; align-items: center; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.avatar { width: 40px; height: 40px; background-color: #ddd; border-radius: 50%; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Messaging Modal/Splash Screen */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>#messaging-modal {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>top: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>left: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: rgba(0, 0, 0, 0.6);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>z-index: 1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.messaging-container {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 90%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-width: 600px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>height: 80%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-height: 700px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-shadow: 0 10px 40px rgba(0,0,0,0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.messaging-header {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.messaging-header h3 {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.close-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>height: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.close-btn:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>opacity: 0.7;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.messages-area {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>flex: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>overflow-y: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #f5f5f5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-width: 70%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>word-wrap: break-word;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message.sent {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-left: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>text-align: right;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message.received {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--text-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-right: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message-time {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 0.75rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>opacity: 0.7;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-top: 0.3rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message-input-area {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-top: 1px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>flex-wrap: wrap;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.message-actions {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>gap: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.recommend-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.5rem 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 0.9rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transition: background 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.recommend-btn:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #a88850;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>#message-input {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>flex: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: 1px solid #ddd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-family: inherit;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>resize: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>#message-input:focus {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>outline: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-color: var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.send-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.8rem 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-weight: 600;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transition: background 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.send-btn:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #1a252f;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.send-btn:active {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>transform: scale(0.95);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Modal Styles */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.modal {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>position: fixed;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>top: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>left: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: rgba(0, 0, 0, 0.6);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>z-index: 1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>overflow-y: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.modal-content {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>width: 90%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-width: 600px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>max-height: 90vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>box-shadow: 0 10px 40px rgba(0,0,0,0.3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>overflow-y: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.modal-header {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 1.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.modal-header h3 {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.modal-body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.profile-section {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.profile-section h4 {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: var(--primary-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 1rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.book-list {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>list-style: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.book-list li {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>background-color: #f0f4f8;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-bottom: 0.5rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-radius: 4px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-left: 3px solid var(--accent-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* Footer */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>footer {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>padding: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>margin-top: 2rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>color: #888;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>font-size: 0.9rem;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>border-top: 1px solid #eee;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>.hidden {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>display: none !important;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Navigation --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;nav&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="logo"&gt;Paper&lt;span&gt;Match&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="nav-links" id="nav-links"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="showRegisterModal()"&gt;Register&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="showLoginModal()"&gt;Login&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="user-info hidden" id="user-info"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;span id="user-name-display"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="showProfileModal()"&gt;Profile&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="showAddFriendModal()"&gt;Add Friend&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="logout()"&gt;Logout&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Hero Header --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;header class="hero"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h1&gt;Find your next reading soulmate.&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;p&gt;We match you with new friends based on the books you love and the stories that matter to you.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Main Content --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Input Form --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="match-form" class="match-form-card hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h2 style="text-align: center; margin-bottom: 1rem;"&gt;Enter Your Taste&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;form onsubmit="calculateMatch(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="favorite-genre"&gt;Favorite Genre&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;select id="favorite-genre" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value=""&gt;Select a genre...&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value="SciFi"&gt;Science Fiction&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value="Fantasy"&gt;Fantasy&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value="Mystery"&gt;Thriller &amp; Mystery&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value="Romance"&gt;Romance&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;option value="Classic"&gt;Classics&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="favorite-author"&gt;Author you could read forever&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="favorite-author" placeholder="e.g. Leo Tolstoy" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="book-recommendation"&gt;Favorite book right now&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;textarea id="book-recommendation" rows="3" placeholder="The latest you're devouring..." required&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button type="submit" class="match-btn"&gt;Find My Match&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Results Area (Populated by JS) --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="results-area"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h2 style="text-align: center; margin-bottom: 1.5rem;"&gt;You matched with:&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="match-list" class="match-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Match cards will be injected here --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div style="text-align: center; margin-top: 3rem;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="resetForm()" style="background:none; border:none; color:#888; cursor:pointer; text-decoration:underline;"&gt;Reset Search&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Registration Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="register-modal" class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3&gt;Create Your Account&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="close-btn" onclick="closeRegisterModal()"&gt;&amp;times;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;form onsubmit="register(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="reg-name"&gt;Full Name&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="reg-name" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="reg-email"&gt;Email&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="email" id="reg-email" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="reg-password"&gt;Password&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="password" id="reg-password" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button type="submit" class="match-btn"&gt;Register&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Login Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="login-modal" class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3&gt;Login to Your Account&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="close-btn" onclick="closeLoginModal()"&gt;&amp;times;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;form onsubmit="login(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="login-email"&gt;Email&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="email" id="login-email" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="login-password"&gt;Password&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="password" id="login-password" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button type="submit" class="match-btn"&gt;Login&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Profile Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="profile-modal" class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3&gt;Customize Your Profile&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="close-btn" onclick="closeProfileModal()"&gt;&amp;times;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;form onsubmit="updateProfile(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="profile-name"&gt;Name&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="profile-name" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="profile-bio"&gt;Bio&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;textarea id="profile-bio" rows="4" placeholder="Tell us about yourself..."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="profile-contact"&gt;Contact Information&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="profile-contact" placeholder="Phone, social media, etc."&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="profile-section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h4&gt;Top 3 Favorite Books&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="book-inputs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="book-input-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="book1" placeholder="Book 1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="book-input-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="book2" placeholder="Book 2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="book-input-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="text" id="book3" placeholder="Book 3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button type="submit" class="match-btn"&gt;Save Profile&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Add Friend Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="add-friend-modal" class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3&gt;Add a Friend&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="close-btn" onclick="closeAddFriendModal()"&gt;&amp;times;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="modal-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;form onsubmit="addFriend(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;label for="friend-email"&gt;Friend's Email&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;input type="email" id="friend-email" required&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button type="submit" class="match-btn"&gt;Add Friend&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/form&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="friends-list" style="margin-top: 2rem;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h4&gt;Your Friends&lt;/h4&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;ul id="friends-ul" class="book-list"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Friends will be listed here --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Messaging Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div id="messaging-modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="messaging-container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="messaging-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3 id="chat-partner-name"&gt;Chat with Sarah&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="close-btn" onclick="closeMessaging()"&gt;&amp;times;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="messages-area" id="messages-area"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Messages will be appended here --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message-input-area"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message-actions"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="recommend-btn" onclick="sendBookRecommendation()"&gt;📚 Recommend My Top 3 Books&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;textarea id="message-input" rows="1" placeholder="Type a message..."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button class="send-btn" onclick="sendMessage()"&gt;Send&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;!-- Footer --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;footer&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&amp;copy; 2026 PaperMatch. Connect through stories.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>/* --- JAVASCRIPT LOGIC --- */</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// User data storage (in real app, this would be a backend database)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let users = JSON.parse(localStorage.getItem('paperMatchUsers')) || [];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let friends = JSON.parse(localStorage.getItem('friends')) || [];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Simulated database of potential friends</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const friendPool = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>{ name: "Sarah", genre: "Fantasy", author: "Brandon Sanderson", book: "Rhythm of War", email: "sarah@example.com" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>{ name: "David", genre: "SciFi", author: "Ted Chiang", book: "Story of Your Life", email: "david@example.com" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>{ name: "Maya", genre: "Mystery", author: "Tana French", book: "The Killing Season", email: "maya@example.com" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>{ name: "Kenji", genre: "Classic", author: "Virginia Woolf", book: "Orlando", email: "kenji@example.com" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>{ name: "Elena", genre: "Romance", author: "Colleen Hoover", book: "Verity", email: "elena@example.com" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>let currentChatPartner = '';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Initialize app</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.addEventListener('DOMContentLoaded', function() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (currentUser) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>showLoggedInState();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messageInput = document.getElementById('message-input');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messageInput.addEventListener('keypress', function(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (e.key === 'Enter' &amp;&amp; !e.shiftKey) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>e.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>sendMessage();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Close modals when clicking outside</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.querySelectorAll('.modal').forEach(modal =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>modal.addEventListener('click', function(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (e.target === this) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>this.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('messaging-modal').addEventListener('click', function(e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (e.target === this) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>closeMessaging();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Registration</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showRegisterModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('register-modal').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function closeRegisterModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('register-modal').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function register(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>event.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const name = document.getElementById('reg-name').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const email = document.getElementById('reg-email').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const password = document.getElementById('reg-password').value;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Check if user already exists</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (users.find(u =&gt; u.email === email)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('User with this email already exists!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const newUser = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>name: name,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>email: email,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>password: password,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>bio: '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>contact: '',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>favoriteBooks: ['', '', '']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>users.push(newUser);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('paperMatchUsers', JSON.stringify(users));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser = newUser;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('currentUser', JSON.stringify(currentUser));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>closeRegisterModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>showLoggedInState();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Registration successful! Welcome to PaperMatch!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Login</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showLoginModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('login-modal').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function closeLoginModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('login-modal').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function login(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>event.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const email = document.getElementById('login-email').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const password = document.getElementById('login-password').value;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const user = users.find(u =&gt; u.email === email &amp;&amp; u.password === password);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (user) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser = user;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('currentUser', JSON.stringify(currentUser));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>closeLoginModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>showLoggedInState();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Login successful!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Invalid email or password!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function logout() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.removeItem('currentUser');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>showLoggedOutState();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('You have been logged out.');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showLoggedInState() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('nav-links').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('user-info').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('user-name-display').textContent = currentUser.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('match-form').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showLoggedOutState() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('nav-links').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('user-info').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('match-form').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('results-area').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Profile Management</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showProfileModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('profile-name').value = currentUser.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('profile-bio').value = currentUser.bio || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('profile-contact').value = currentUser.contact || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book1').value = currentUser.favoriteBooks[0] || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book2').value = currentUser.favoriteBooks[1] || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book3').value = currentUser.favoriteBooks[2] || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('profile-modal').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function closeProfileModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('profile-modal').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function updateProfile(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>event.preventDefault();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser.name = document.getElementById('profile-name').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser.bio = document.getElementById('profile-bio').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser.contact = document.getElementById('profile-contact').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentUser.favoriteBooks = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book1').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book2').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('book3').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Update in users array</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const userIndex = users.findIndex(u =&gt; u.email === currentUser.email);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (userIndex !== -1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>users[userIndex] = currentUser;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('paperMatchUsers', JSON.stringify(users));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('currentUser', JSON.stringify(currentUser));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('user-name-display').textContent = currentUser.name;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>closeProfileModal();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Profile updated successfully!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Friend Management</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function showAddFriendModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('add-friend-modal').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>displayFriendsList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function closeAddFriendModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('add-friend-modal').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function addFriend(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>event.preventDefault();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const friendEmail = document.getElementById('friend-email').value;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Check if friend exists in users or friendPool</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const friend = users.find(u =&gt; u.email === friendEmail) ||<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friendPool.find(f =&gt; f.email === friendEmail);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (!friend) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('User not found!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (friendEmail === currentUser.email) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('You cannot add yourself as a friend!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Check if already friends</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (friends.find(f =&gt; f.email === friendEmail &amp;&amp; f.userEmail === currentUser.email)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('This user is already your friend!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friends.push({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>userEmail: currentUser.email,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friendEmail: friendEmail,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friendName: friend.name</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>localStorage.setItem('friends', JSON.stringify(friends));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('friend-email').value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>displayFriendsList();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Friend added successfully!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function displayFriendsList() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const friendsUl = document.getElementById('friends-ul');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const userFriends = friends.filter(f =&gt; f.userEmail === currentUser.email);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (userFriends.length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friendsUl.innerHTML = '&lt;li&gt;No friends added yet.&lt;/li&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>friendsUl.innerHTML = userFriends.map(f =&gt;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>`&lt;li&gt;${f.friendName} (${f.friendEmail})&lt;/li&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Matching Function</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function calculateMatch(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>event.preventDefault();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (!currentUser) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Please login first!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const userGenre = document.getElementById('favorite-genre').value.toLowerCase();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const matches = friendPool.filter(friend =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return friend.genre.toLowerCase() === userGenre;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (matches.length === 0) matches.push(friendPool[0]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const resultsArea = document.getElementById('results-area');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const matchList = document.getElementById('match-list');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const formArea = document.getElementById('match-form');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>formArea.style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>resultsArea.style.display = 'block';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>matchList.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>matches.forEach(friend =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const score = Math.floor(Math.random() * (95 - 78) + 78);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const cardHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="match-card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="match-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;h3&gt;${friend.name}&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;span class="match-score"&gt;${score}% Compatible&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="match-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;p&gt;&lt;strong&gt;Favorite Genre:&lt;/strong&gt; ${friend.genre}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;p&gt;&lt;strong&gt;Author Crush:&lt;/strong&gt; ${friend.author}&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="shared-book"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>📚 &lt;strong&gt;Your shared taste:&lt;/strong&gt; ${friend.book}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;br&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;button onclick="openMessaging('${friend.name}')" style="width:100%; padding:0.5rem; border:1px solid var(--primary-color); background:white; color:var(--primary-color); border-radius:4px; cursor:pointer;"&gt;Chat Now&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>matchList.innerHTML += cardHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function resetForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('match-form').style.display = 'block';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('results-area').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>// Messaging Functions</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function openMessaging(partnerName) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>currentChatPartner = partnerName;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('chat-partner-name').textContent = `Chat with ${partnerName}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('messaging-modal').style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('messages-area').innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('message-input').value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function closeMessaging() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>document.getElementById('messaging-modal').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function sendMessage() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messageInput = document.getElementById('message-input');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messageText = messageInput.value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (messageText === '') return;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messagesArea = document.getElementById('messages-area');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const now = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messageHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message sent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div&gt;${messageText}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message-time"&gt;${timeString}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messagesArea.innerHTML += messageHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messagesArea.scrollTop = messagesArea.scrollHeight;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messageInput.value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>function sendBookRecommendation() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>if (!currentUser || !currentUser.favoriteBooks || currentUser.favoriteBooks.filter(b =&gt; b).length === 0) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>alert('Please add your favorite books in your profile first!');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messagesArea = document.getElementById('messages-area');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const now = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const books = currentUser.favoriteBooks.filter(b =&gt; b);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const bookList = books.map((book, index) =&gt; `${index + 1}. ${book}`).join('&lt;br&gt;');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>const messageHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message sent"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div&gt;&lt;strong&gt;📚 My Top ${books.length} Book Recommendations:&lt;/strong&gt;&lt;br&gt;&lt;br&gt;${bookList}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;div class="message-time"&gt;${timeString}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messagesArea.innerHTML += messageHTML;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>messagesArea.scrollTop = messagesArea.scrollHeight;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space"> </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
